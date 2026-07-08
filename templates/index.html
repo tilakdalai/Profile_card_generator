@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Member Card Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Space+Mono:wght@400;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="wrap">
+  <header class="masthead">
+    <span class="masthead__eyebrow">ISSUING OFFICE No. 07</span>
+    <h1 class="masthead__title">Member Card Generator</h1>
+    <p class="masthead__sub">Fill the intake form. The office stamps a membership card in return.</p>
+  </header>
+
+  <main class="desk">
+    <section class="intake" aria-label="Card intake form">
+      <div class="template-picker">
+        <span class="template-picker__label">Card style</span>
+        <div class="template-picker__row" id="template-picker" role="group" aria-label="Choose a card style"></div>
+      </div>
+
+      <form id="profile-form" novalidate>
+        <div class="field">
+          <label for="name">Full name</label>
+          <input type="text" id="name" name="name" maxlength="60" placeholder="Ada Lovelace" autocomplete="off">
+          <span class="field__error" id="err-name"></span>
+        </div>
+
+        <div class="field">
+          <label for="bio">Bio</label>
+          <textarea id="bio" name="bio" maxlength="220" rows="4" placeholder="What should the card say about you?"></textarea>
+          <span class="field__count" id="count-bio">0 / 220</span>
+          <span class="field__error" id="err-bio"></span>
+        </div>
+
+        <div class="field">
+          <label for="image_url">Photo URL <span class="field__optional">(optional)</span></label>
+          <input type="url" id="image_url" name="image_url" placeholder="https://example.com/photo.jpg" autocomplete="off">
+          <span class="field__error" id="err-image_url"></span>
+        </div>
+
+        <button type="submit" id="submit-btn">
+          <span class="btn-label">Issue card</span>
+        </button>
+        <p class="intake__status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="output" aria-label="Generated card">
+      <div id="card-mount" class="card-mount">
+        <div class="placeholder">
+          <div class="placeholder__hole"></div>
+          <p>Your card will be issued here</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
